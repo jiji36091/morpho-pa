@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>MORPHO | Гармония тела и духа</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #0a1a2a, #000000);
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: #5d7b9c;
+            border-radius: 50%;
+            opacity: 0.25;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.35;
+            }
+            25% {
+                transform: translateY(-60px) translateX(30px);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-120px) translateX(60px);
+                opacity: 0.25;
+            }
+            75% {
+                transform: translateY(-180px) translateX(30px);
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-250px) translateX(0);
+                opacity: 0;
+            }
+        }
+
+        /* =================================== */
+        /* ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ - СЛЕВА */
+        /* =================================== */
+        
+        .profile-header {
+            position: fixed;
+            top: 70px;
+            left: 30px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: rgba(8, 16, 24, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            padding: 5px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .profile-header:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.4);
+            background: rgba(8, 16, 24, 0.9);
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, #3a4f6b, #5d7b9c);
+            border-radius: 52px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .profile-header:hover::before {
+            opacity: 0.5;
+        }
+
+        .profile-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #5d7b9c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-avatar {
+            background: #ffffff;
+            color: #5d7b9c;
+            transform: scale(1.1);
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-name {
+            color: #5d7b9c;
+        }
+
+        .profile-time {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.55rem;
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .profile-header:hover .profile-time {
+            color: #ffffff;
+        }
+
+        /* =================================== */
+        /* ПРЕМИУМ БЕЙДЖ - СЛЕВА ПОД ПРОФИЛЕМ */
+        /* =================================== */
+        
+        .premium-badge {
+            position: fixed;
+            top: 130px;
+            left: 30px;
+            z-index: 1000;
+            background: rgba(93, 123, 156, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid #5d7b9c;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #5d7b9c;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .premium-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .premium-badge:hover::before {
+            left: 100%;
+        }
+
+        .premium-badge:hover {
+            background: #5d7b9c;
+            color: #000000;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+            border-color: #ffffff;
+        }
+
+        .premium-badge::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, #ffffff, #5d7b9c);
+            border-radius: 52px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .premium-badge:hover::after {
+            opacity: 0.5;
+        }
+
+        /* =================================== */
+        /* НАВИГАЦИЯ (без калькуляторов) */
+        /* =================================== */
+        
+        header {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 500;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Cormorant Garamond', serif;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .logo span {
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .logo:hover span {
+            color: #ffffff;
+            text-shadow: 0 0 20px #ffffff;
+        }
+
+        /* Контент */
+        .content {
+            position: relative;
+            z-index: 1;
+            margin-top: 80px;
+            width: 100%;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .section-1 {
+            background: transparent;
+        }
+
+        .section-2 {
+            background: linear-gradient(180deg, transparent, #030c14 20%);
+            min-height: auto;
+            padding: 4rem 1rem;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+            cursor: default;
+        }
+
+        .big-logo {
+            font-size: clamp(2.5rem, 10vw, 7rem);
+            font-weight: 700;
+            letter-spacing: clamp(3px, 2vw, 15px);
+            text-transform: uppercase;
+            display: flex;
+            gap: clamp(2px, 1vw, 10px);
+            flex-wrap: wrap;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .letter {
+            display: inline-block;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 0 20px rgba(93, 123, 156, 0.3);
+            cursor: default;
+        }
+
+        .letter.white {
+            color: #ffffff;
+        }
+
+        .letter.blue {
+            color: #5d7b9c;
+            text-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+        }
+
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(93, 123, 156, 0.3) 0%, transparent 70%);
+            filter: blur(30px);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo-wrapper:hover .glow {
+            opacity: 1;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.6rem, 2vw, 1rem);
+            letter-spacing: clamp(2px, 1.5vw, 8px);
+            text-transform: uppercase;
+            color: #5d7b9c;
+            margin-top: 0.8rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .subtitle:hover {
+            text-shadow: 0 0 20px #5d7b9c;
+            letter-spacing: clamp(3px, 2vw, 10px);
+        }
+
+        .start-btn {
+            margin-top: 2rem;
+            padding: 12px clamp(20px, 5vw, 50px);
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            letter-spacing: clamp(2px, 1vw, 6px);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .start-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .start-btn:hover {
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(93, 123, 156, 0.6);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        .scroll-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #5d7b9c;
+        }
+
+        .scroll-arrow {
+            width: 25px;
+            height: 40px;
+            border: 2px solid #5d7b9c;
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow {
+            border-color: #ffffff;
+            box-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .scroll-arrow::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #5d7b9c;
+            border-radius: 50%;
+            animation: scrollBounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-indicator:hover .scroll-arrow::before {
+            background: #ffffff;
+            box-shadow: 0 0 15px #ffffff;
+        }
+
+        @keyframes scrollBounce {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(15px); opacity: 0.5; }
+            100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: clamp(2rem, 4vw, 4rem);
+            font-weight: 600;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: clamp(2px, 1vw, 4px);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .section-title:hover {
+            text-shadow: 0 0 30px #5d7b9c;
+        }
+
+        .section-title span {
+            color: #5d7b9c;
+            display: block;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            margin-top: 0.5rem;
+            letter-spacing: clamp(2px, 1.5vw, 6px);
+            font-weight: 300;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .section-title:hover span {
+            color: #ffffff;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(15px, 2vw, 30px);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(8, 16, 24, 0.9);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: clamp(1.5rem, 3vw, 3rem) clamp(1.2rem, 2vw, 2rem);
+            text-align: left;
+            cursor: pointer;
+            text-decoration: none;
+            color: #ffffff;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 123, 156, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, transparent, #5d7b9c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::after {
+            opacity: 0.3;
+        }
+
+        .card:hover {
+            border-color: #5d7b9c;
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(93, 123, 156, 0.3);
+        }
+
+        .card-number {
+            font-size: 0.8rem;
+            color: rgba(93, 123, 156, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-number {
+            color: #5d7b9c;
+            letter-spacing: 4px;
+        }
+
+        .card h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            line-height: 1.2;
+        }
+
+        .card:hover h3 {
+            color: #5d7b9c;
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .card-description {
+            font-family: 'Montserrat', sans-serif;
+            color: #9aabbb;
+            line-height: 1.5;
+            font-size: 0.85rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-description {
+            color: #c0d0e0;
+        }
+
+        .card-line {
+            width: 40px;
+            height: 1px;
+            background: #5d7b9c;
+            margin-top: 1.5rem;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-line {
+            width: 80px;
+            opacity: 1;
+            box-shadow: 0 0 20px #5d7b9c;
+        }
+
+        .footer {
+            font-family: 'Montserrat', sans-serif;
+            color: #2a4a6a;
+            font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(93, 123, 156, 0.2);
+            background: #000000;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .footer:hover {
+            color: #5d7b9c;
+            border-top-color: #5d7b9c;
+        }
+
+        .contact-phone {
+            margin-top: 0.5rem;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: #5d7b9c;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone a {
+            color: #5d7b9c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-phone a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 20px #5d7b9c;
+        }
+
+        /* =================================== */
+        /* МОДАЛЬНОЕ ОКНО PREMIUM */
+        /* =================================== */
+        
+        .premium-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .premium-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .premium-modal-content {
+            max-width: 1200px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            animation: premiumModalFadeIn 0.4s ease;
+        }
+
+        @keyframes premiumModalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .premium-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #5d7b9c;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .premium-modal-close:hover {
+            background: #5d7b9c;
+            color: #000000;
+            transform: rotate(90deg);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.5);
+        }
+
+        .premium-modal-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 2px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .premium-modal-title span {
+            color: #5d7b9c;
+            font-weight: 600;
+        }
+
+        .premium-modal-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.2);
+            padding-bottom: 0.8rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 2rem 0;
+        }
+
+        .pricing-card {
+            background: rgba(8, 16, 24, 0.6);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(93, 123, 156, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .pricing-card:hover::before {
+            left: 100%;
+        }
+
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #5d7b9c, transparent, #5d7b9c);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .pricing-card:hover::after {
+            opacity: 0.3;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #5d7b9c;
+            box-shadow: 0 15px 30px rgba(93, 123, 156, 0.3);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid #5d7b9c;
+            background: rgba(93, 123, 156, 0.1);
+            transform: scale(1.02);
+            z-index: 2;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.04) translateY(-5px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: #5d7b9c;
+            color: #000000;
+            padding: 5px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            transform: rotate(45deg);
+            font-weight: 600;
+        }
+
+        .pricing-card.popular .pricing-badge {
+            background: #ffffff;
+            color: #5d7b9c;
+        }
+
+        .pricing-price {
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            font-weight: 700;
+            color: #5d7b9c;
+            margin: 1rem 0 0.3rem;
+            font-family: 'Cormorant Garamond', serif;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-price {
+            color: #ffffff;
+            text-shadow: 0 0 30px #5d7b9c;
+        }
+
+        .pricing-period {
+            font-family: 'Montserrat', sans-serif;
+            color: #808080;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            font-family: 'Montserrat', sans-serif;
+            color: #a0b0c0;
+            font-size: 0.75rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(93, 123, 156, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover .pricing-features li {
+            color: #c0d0e0;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .telegram-payment {
+            margin-top: 2rem;
+            padding: 2rem 1.5rem;
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .telegram-payment-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .telegram-payment-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            border-radius: 50px;
+        }
+
+        .telegram-payment-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .telegram-payment-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .telegram-payment-btn:hover {
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(93, 123, 156, 0.6);
+        }
+
+        .telegram-payment-btn svg {
+            fill: currentColor;
+            transition: all 0.3s ease;
+            width: 18px;
+            height: 18px;
+        }
+
+        .telegram-payment-btn:hover svg {
+            transform: scale(1.2);
+        }
+
+        .telegram-payment-hint {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+
+        /* =================================== */
+        /* МОДАЛЬНОЕ ОКНО ПРОФИЛЯ (только ник) */
+        /* =================================== */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(8, 16, 24, 0.95);
+            border: 1px solid #5d7b9c;
+            padding: 2rem 1.5rem;
+            max-width: 90%;
+            width: 380px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: #5d7b9c;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .modal h2 span {
+            color: #5d7b9c;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #5d7b9c;
+            box-shadow: 0 0 20px rgba(93, 123, 156, 0.3);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 2px solid #5d7b9c;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 100%;
+            height: 100%;
+            background: #5d7b9c;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .modal-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-btn:hover {
+            color: #000000;
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 1rem;
+            color: #808080;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .modal-switch span {
+            color: #5d7b9c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-switch span:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px #5d7b9c;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО ДЛЯ КОНТЕНТА */
+        .content-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 4000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .content-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 2rem auto;
+            background: rgba(8, 16, 24, 0.95);
+            border: 1px solid #5d7b9c;
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close-content {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(93, 123, 156, 0.2);
+            border: 1px solid rgba(93, 123, 156, 0.3);
+            color: #5d7b9c;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close-content:hover {
+            background: #5d7b9c;
+            color: #000000;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .modal-title span {
+            color: #5d7b9c;
+        }
+
+        .modal-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            color: #5d7b9c;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .modal-content-text {
+            font-family: 'Montserrat', sans-serif;
+            color: #d0d0d0;
+            line-height: 1.8;
+        }
+
+        .modal-content-text h3 {
+            font-size: 1.6rem;
+            margin: 1.5rem 0 1rem;
+            color: #5d7b9c;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .modal-content-text p {
+            margin-bottom: 1rem;
+        }
+
+        .modal-content-text .highlight {
+            background: rgba(93, 123, 156, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 2px solid #5d7b9c;
+        }
+
+        .modal-content-text .stats-number {
+            font-size: 2.5rem;
+            color: #5d7b9c;
+            font-weight: 700;
+        }
+
+        .modal-content-text .stats {
+            background: rgba(93, 123, 156, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .info-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(8, 16, 24, 0.5);
+            border: 1px solid rgba(93, 123, 156, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .info-section:hover {
+            border-color: #5d7b9c;
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #5d7b9c;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card {
+            background: rgba(8, 16, 24, 0.6);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(93, 123, 156, 0.2);
+        }
+
+        .fact-card strong {
+            color: #5d7b9c;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .premium-link {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(93, 123, 156, 0.15);
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(93, 123, 156, 0.3);
+        }
+
+        .premium-link a {
+            color: #5d7b9c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .premium-link a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #5d7b9c;
+        }
+
+        /* Адаптация */
+        @media (min-width: 768px) {
+            .profile-header {
+                top: 80px;
+                left: 30px;
+                padding: 8px 20px;
+                gap: 15px;
+            }
+            .profile-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.9rem;
+            }
+            .profile-name {
+                font-size: 0.85rem;
+            }
+            .profile-time {
+                font-size: 0.65rem;
+            }
+            .premium-badge {
+                top: 140px;
+                left: 30px;
+                padding: 8px 20px;
+                font-size: 0.8rem;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-header {
+                top: 70px;
+                left: 15px;
+                padding: 4px 10px;
+            }
+            .profile-avatar {
+                width: 24px;
+                height: 24px;
+                font-size: 0.7rem;
+            }
+            .profile-name {
+                font-size: 0.65rem;
+            }
+            .profile-time {
+                font-size: 0.5rem;
+            }
+            .premium-badge {
+                top: 125px;
+                left: 15px;
+                padding: 4px 10px;
+                font-size: 0.6rem;
+            }
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+            .section {
+                padding: 2rem 0.8rem;
+            }
+            .card {
+                padding: 1.2rem;
+            }
+            .card h3 {
+                font-size: 1.3rem;
+            }
+            .card-description {
+                font-size: 0.75rem;
+            }
+            .premium-modal-content {
+                padding: 1.5rem 1rem;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-title {
+                font-size: 1.8rem;
+            }
+            .modal-container {
+                padding: 1.5rem;
+            }
+            .info-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .profile-header {
+                top: 65px;
+                left: 10px;
+                padding: 3px 8px;
+            }
+            .premium-badge {
+                top: 115px;
+                left: 10px;
+                font-size: 0.5rem;
+                padding: 3px 8px;
+            }
+            .logo {
+                font-size: 1rem;
+            }
+            .big-logo {
+                font-size: 2rem;
+            }
+            .subtitle {
+                font-size: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles"></div>
+    
+    <!-- ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ -->
+    <div class="profile-header" id="profileHeader" onclick="openProfileModal()">
+        <div class="profile-avatar" id="profileAvatar">Г</div>
+        <div class="profile-info">
+            <span class="profile-name" id="profileName">Гость</span>
+            <span class="profile-time" id="profileTime">на сайте 0 мин</span>
+        </div>
+    </div>
+
+    <!-- ПРЕМИУМ БЕЙДЖ -->
+    <div class="premium-badge" onclick="openPremiumModal()">
+        MORPHO PREMIUM
+    </div>
+
+    <!-- ШАПКА БЕЗ КАЛЬКУЛЯТОРОВ -->
+    <header>
+        <div class="header-container">
+            <div class="logo">MOR<span>PHO</span></div>
+        </div>
+    </header>
+
+    <div class="content">
+        <!-- Первая секция с логотипом -->
+        <section class="section section-1">
+            <div class="logo-wrapper">
+                <div class="big-logo" id="logo">
+                    <span class="letter white">M</span>
+                    <span class="letter white">O</span>
+                    <span class="letter white">R</span>
+                    <span class="letter blue">P</span>
+                    <span class="letter blue">H</span>
+                    <span class="letter blue">O</span>
+                </div>
+                <div class="glow"></div>
+            </div>
+            
+            <div class="subtitle">ГАРМОНИЯ ТЕЛА И ДУХА</div>
+            <button class="start-btn" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Погрузиться</button>
+            
+            <div class="scroll-indicator">
+                <span class="scroll-text">Листайте вниз</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+        
+        <!-- Вторая секция с карточками -->
+        <section class="section section-2" id="about">
+            <h2 class="section-title">
+                Области познания
+                <span>Выберите путь</span>
+            </h2>
+            
+            <div class="cards-grid">
+                <div class="card" onclick="openContentModal('gormony')">
+                    <div class="card-number">01</div>
+                    <h3>Гормоны</h3>
+                    <div class="card-description">Химия нашего тела. Влияние эндокринной системы на эмоции, поведение и физическое состояние.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('son')">
+                    <div class="card-number">02</div>
+                    <h3>Сон</h3>
+                    <div class="card-description">Треть жизни, определяющая оставшиеся две трети. Циркадные ритмы и восстановление.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('psihika')">
+                    <div class="card-number">03</div>
+                    <h3>Психика</h3>
+                    <div class="card-description">Глубины сознания и подсознания. Защитные механизмы и рост личности.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('refleksiya')">
+                    <div class="card-number">04</div>
+                    <h3>Рефлексия</h3>
+                    <div class="card-description">Искусство самонаблюдения. Понимание своих мыслей, чувств и поступков.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('proshloe')">
+                    <div class="card-number">05</div>
+                    <h3>Прошлое</h3>
+                    <div class="card-description">Как воспоминания формируют настоящее. Работа с травмами и опытом.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('pitanie')">
+                    <div class="card-number">06</div>
+                    <h3>Питание</h3>
+                    <div class="card-description">Топливо для тела и ума. Влияние продуктов на настроение и здоровье.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('genetika')">
+                    <div class="card-number">07</div>
+                    <h3>Генетика</h3>
+                    <div class="card-description">Код жизни. Предрасположенности и потенциал, заложенный природой.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('rost')">
+                    <div class="card-number">08</div>
+                    <h3>Рост</h3>
+                    <div class="card-description">Личностное развитие. Выход из зоны комфорта и реализация потенциала.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('vitaminy')">
+                    <div class="card-number">09</div>
+                    <h3>Витамины</h3>
+                    <div class="card-description">Микронутриенты, управляющие жизнью. Дефициты и их последствия.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('moral')">
+                    <div class="card-number">10</div>
+                    <h3>Мораль</h3>
+                    <div class="card-description">Внутренний компас. Этические дилеммы и нравственный выбор.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('filosofiya')">
+                    <div class="card-number">11</div>
+                    <h3>Философия</h3>
+                    <div class="card-description">Поиск смыслов. Главные вопросы существования и пути к мудрости.</div>
+                    <div class="card-line"></div>
+                </div>
+                
+                <div class="card" onclick="openContentModal('molchanie')">
+                    <div class="card-number">12</div>
+                    <h3>Молчание</h3>
+                    <div class="card-description">Тишина как источник силы. Практика внутренней тишины и ее влияние на психику и здоровье.</div>
+                    <div class="card-line"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Футер -->
+        <div class="footer">
+            <p>MORPHO © 2025 | Исследование человеческого потенциала</p>
+            <div class="contact-phone">
+                <a href="tel:+89224477682">8 (922) 447-76-82</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПРОФИЛЯ (только ник) -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">×</span>
+            <h2><span>MORPHO</span> / Вход</h2>
+            
+            <div id="loginForm">
+                <input type="text" class="modal-input" id="loginName" placeholder="Ваше имя" value="Гость">
+                <button class="modal-btn" onclick="loginUser()">ВОЙТИ</button>
+                <div class="modal-switch">
+                    Нет имени? <span onclick="showRegister()">Создать профиль</span>
+                </div>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <input type="text" class="modal-input" id="regName" placeholder="Ваше имя">
+                <button class="modal-btn" onclick="registerUser()">СОЗДАТЬ ПРОФИЛЬ</button>
+                <div class="modal-switch">
+                    Уже есть имя? <span onclick="showLogin()">Войти</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО С ПРАЙС-ЛИСТОМ PREMIUM (обновленные цены) -->
+    <div class="premium-modal" id="premiumModal">
+        <div class="premium-modal-content">
+            <span class="premium-modal-close" onclick="closePremiumModal()">×</span>
+            
+            <h2 class="premium-modal-title">MORPHO <span>PREMIUM</span></h2>
+            <p class="premium-modal-subtitle">Полный доступ ко всем материалам и персональным рекомендациям</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card" onclick="selectPlan('trial')">
+                    <div class="pricing-badge">Пробный</div>
+                    <div class="pricing-price">150 ₽</div>
+                    <div class="pricing-period">за 1 месяц</div>
+                    <ul class="pricing-features">
+                        <li>Доступ ко всем статьям</li>
+                        <li>Базовые калькуляторы</li>
+                        <li>Ограниченный функционал</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card popular" onclick="selectPlan('month')">
+                    <div class="pricing-badge">Популярный</div>
+                    <div class="pricing-price">250 ₽</div>
+                    <div class="pricing-period">за 1 месяц</div>
+                    <ul class="pricing-features">
+                        <li>Полный доступ ко всем материалам</li>
+                        <li>Все калькуляторы без ограничений</li>
+                        <li>Персональные рекомендации</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card" onclick="selectPlan('halfyear')">
+                    <div class="pricing-badge">Экономия 15%</div>
+                    <div class="pricing-price">1 275 ₽</div>
+                    <div class="pricing-period">за 6 месяцев</div>
+                    <ul class="pricing-features">
+                        <li>Все преимущества Premium</li>
+                        <li>Детальный анализ прогресса</li>
+                        <li>Расширенная статистика</li>
+                        <li>Экспорт данных</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-card" onclick="selectPlan('year')">
+                    <div class="pricing-badge">Макс. выгода</div>
+                    <div class="pricing-price">2 400 ₽</div>
+                    <div class="pricing-period">за 12 месяцев</div>
+                    <ul class="pricing-features">
+                        <li>Все преимущества Premium</li>
+                        <li>VIP-поддержка 24/7</li>
+                        <li>Индивидуальные консультации</li>
+                        <li>Ранний доступ к новым функциям</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="telegram-payment">
+                <p class="telegram-payment-text">Для оформления подписки напишите в Telegram</p>
+                <a href="https://t.me/MORPHO_a" class="telegram-payment-btn" target="_blank">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.51l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.21-3.07 5.58-5.04c.24-.21-.054-.33-.37-.12l-6.89 4.34-2.96-.98c-.64-.2-.65-.64.14-.95l11.57-4.46c.53-.19 1 .12.82.94z"/>
+                    </svg>
+                    @MORPHO_a
+                </a>
+                <p class="telegram-payment-hint">После оплаты вы получите доступ к PREMIUM в течение 5 минут</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ КОНТЕНТА -->
+    <div class="content-modal" id="contentModal">
+        <div class="modal-container">
+            <div class="modal-close-content" onclick="closeContentModal()">×</div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===================================
+        // ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ И ТАЙМЕР
+        // ===================================
+        
+        let userData = JSON.parse(localStorage.getItem('morphoUser')) || {
+            name: 'Гость',
+            avatar: 'Г',
+            timeSpent: 0,
+            lastVisit: Date.now(),
+            isAuthenticated: false
+        };
+        
+        function updateProfileDisplay() {
+            document.getElementById('profileName').textContent = userData.name || 'Гость';
+            document.getElementById('profileAvatar').textContent = (userData.name || 'Г').charAt(0).toUpperCase();
+        }
+        
+        updateProfileDisplay();
+        
+        let startTime = Date.now();
+        let totalTime = userData.timeSpent || 0;
+        
+        function updateTimer() {
+            const sessionTime = Math.floor((Date.now() - startTime) / 60000);
+            const totalMinutes = totalTime + sessionTime;
+            
+            let timeString = totalMinutes < 60 ? `${totalMinutes} мин` : `${Math.floor(totalMinutes/60)} ч ${totalMinutes%60} мин`;
+            document.getElementById('profileTime').textContent = `на сайте ${timeString}`;
+            
+            if (sessionTime > 0 && sessionTime % 1 === 0) {
+                userData.timeSpent = totalMinutes;
+                localStorage.setItem('morphoUser', JSON.stringify(userData));
+            }
+        }
+        
+        setInterval(updateTimer, 10000);
+        updateTimer();
+
+        // ===================================
+        // МОДАЛЬНОЕ ОКНО (только ник)
+        // ===================================
+        
+        function openProfileModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+        
+        function showRegister() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+        
+        function showLogin() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+        }
+        
+        function loginUser() {
+            const name = document.getElementById('loginName').value.trim() || 'Гость';
+            
+            userData = {
+                name: name,
+                avatar: name.charAt(0).toUpperCase(),
+                timeSpent: userData.timeSpent,
+                isAuthenticated: true
+            };
+            
+            localStorage.setItem('morphoUser', JSON.stringify(userData));
+            updateProfileDisplay();
+            closeModal();
+            alert(`Добро пожаловать, ${userData.name}!`);
+        }
+        
+        function registerUser() {
+            const name = document.getElementById('regName').value.trim();
+            
+            if (!name) {
+                alert('Введите имя');
+                return;
+            }
+            
+            userData = {
+                name: name,
+                avatar: name.charAt(0).toUpperCase(),
+                timeSpent: userData.timeSpent,
+                isAuthenticated: true,
+                registeredAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('morphoUser', JSON.stringify(userData));
+            
+            updateProfileDisplay();
+            closeModal();
+            alert(`Регистрация успешна! Добро пожаловать, ${name}!`);
+        }
+
+        window.addEventListener('click', (e) => {
+            const authModal = document.getElementById('authModal');
+            if (e.target === authModal) {
+                closeModal();
+            }
+        });
+
+        // ===================================
+        // PREMIUM
+        // ===================================
+        
+        function openPremiumModal() {
+            document.getElementById('premiumModal').classList.add('active');
+        }
+
+        function closePremiumModal() {
+            document.getElementById('premiumModal').classList.remove('active');
+        }
+
+        function selectPlan(plan) {
+            const cards = document.querySelectorAll('.pricing-card');
+            cards.forEach(card => {
+                card.style.borderColor = 'rgba(93, 123, 156, 0.2)';
+                card.style.background = 'rgba(8, 16, 24, 0.6)';
+            });
+            
+            const selectedCard = event.currentTarget;
+            selectedCard.style.borderColor = '#5d7b9c';
+            selectedCard.style.background = 'rgba(93, 123, 156, 0.15)';
+            
+            document.querySelector('.telegram-payment').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('premiumModal');
+            if (e.target === modal) {
+                closePremiumModal();
+            }
+        });
+
+        // ===================================
+        // КОНТЕНТ МОДАЛЬНОГО ОКНА
+        // ===================================
+        
+        function openContentModal(topic) {
+            const modal = document.getElementById('contentModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            let content = '';
+            
+            const premiumBlock = `
+                <div class="premium-link">
+                    <a href="#" onclick="openPremiumModal(); return false;">Переходник в PREMIUM MORPHO</a><br>
+                    <a href="https://t.me/MORPHO_a" target="_blank" style="margin-top: 0.5rem; display: inline-block;">Telegram: @MORPHO_a</a><br>
+                    <a href="https://vk.com/id1106904973" target="_blank" style="margin-top: 0.5rem; display: inline-block;">VK: vk.com/id1106904973</a>
+                </div>
+            `;
+            
+            if (topic === 'gormony') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Гормоны</h1>
+                    <div class="modal-subtitle">Химия нашего тела</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Вершина айсберга, введение</strong><br>Гормоны — это средство организма передавать приказ отдельному органу, части тела или клеткам. Гормоны — переключатели состояния. Мастерство владения гормональной игрой своего организма суть есть настоящее подлинное управление собой. Именно они реализуют изменение настроения, состояние тонуса нервной системы, мышечного и жирового состава тела, минерализацию и рост костей в длину, психологические изменения в организме. Изменение баланса гормонов всегда приводит к структурному изменению тела и психики.</div>
+                        <div class="stats"><span class="stats-number">170+</span><p>гормонов существует в организме человека</p><p style="margin-top: 0.5rem;">В первом курсе изучим <span style="color: #5d7b9c; font-weight: 700;">20</span> гормонов</p></div>
+                        <div class="info-section"><h3 class="info-title">Тестостерон</h3><p>Это главный мужской гормон, который делает мужчину мужчиной. Благодаря ему растут мышцы, появляются волосы на лице и теле, становится низким голос и появляется интерес к сексу. Он дает силу, уверенность в себе и желание действовать. У женщин он тоже есть, но совсем немного.</p></div>
+                        <div class="info-section"><h3 class="info-title">Дофамин</h3><p>Вырабатывается дофамин, мозг сигнализирует что награда уже близко. Мотивирует прилагать усилия, чтобы достичь цели. Под воздействием дофамина возникают новые нейронные связи, благодаря которым испытываем положительные эмоции.</p><div class="highlight">Создает приятное чувство когда вы находите способ удовлетворить потребность — к примеру: выиграть игру, купить дорогую вещь на которую копили долгое время, вкусно покушать</div></div>
+                        <div class="info-section"><h3 class="info-title">Серотонин</h3><p>Серотонин вызывает у вас положительные эмоции когда вы самоутверждаетесь в обществе. Чтобы выжить вашим предкам было необходимо отстаивать свой статус, но при этом избежать конфликтов, поэтому нам достался мозг который заставляет нас постоянно сравнивать себя с другими и вознаграждать приятным чувством гордости, когда мы оказываемся на вершине социальной лестницы.</p><div class="highlight">Начинает вырабатываться когда вы ощущаете социальную значимость<br><strong>«Униженный в природе один раз — унижен до конца»</strong></div></div>
+                        <div class="info-section"><h3 class="info-title">Эндорфин</h3><p>Эндорфин выделяется на болевые ощущения. Он маскирует боль на несколько минут чтобы раненое животное смогло добраться до безопасного места. Затем он перестает вырабатываться потому что боль — это ценная информация. Эволюция наградила вас эндорфином для чрезвычайных ситуаций, а не для того чтобы вы причиняли себе боль. Смех и физические нагрузки стимулируют синтез этого гормона.</p><div class="highlight">Смягчает боль, маскируя чувством эйфории</div></div>
+                        <div class="info-section"><h3 class="info-title">Окситоцин</h3><p>Окситоцин вырабатывается когда устанавливаем с кем-то доверительные отношения, а также во время прикосновений. Он мотивирует млекопитающих объединяться в группы ради общей безопасности. Под влиянием окситоцина формируются новые нейронные пути, из-за чего в последствии мы больше доверяем окружающим. Доверие всем и каждому не способствует выживанию.</p><div class="highlight">Гормон доверия, позволяющий чувствовать себя в безопасности. Вырабатывается от секса и после него, вырабатывается также от приятного и вежливого приветствия в каком-либо заведении.</div></div>
+                        <div class="info-section"><h3 class="info-title">Кортизол</h3><p>Кортизол направляет внимание на внутреннюю или внешнюю угрозу. Ощущение тревоги и страха мотивирует вас действовать быстро, чтобы ликвидировать опасность. Кортизол сигнализирует о негативных эмоциях (разочарование). Если вам не удается получить желаемое, кортизол предупреждает вас: прекратите тратить энергию на бесплодные попытки!</p><div class="highlight">Предупреждает вас о потенциальных угрозах. Например: пытаетесь научиться делать сальто без результата, долгое время не получается выучить информацию — выделяется кортизол.<br><strong>Факт:</strong> кортизол вызывает отеки, проблемы с когнитивными способностями, проблемы с эрекцией.</div></div>
+                        <h3 style="font-size: 1.8rem; margin: 2rem 0 1rem;">7 фактов о гормонах</h3>
+                        <div class="facts-grid">
+                            <div class="fact-card"><strong>Факт 1</strong> Ледяной душ в начале дня способствует уменьшению кортизола на оставшийся день. Снижение идут из-за резкого повышения — кортизол выплескивается, а после душа ощущение победы: "ура, мы выжили", соответственно кортизол падает.</div>
+                            <div class="fact-card"><strong>Факт 2</strong> Кортизол снижает либидо и эрекцию, при дисбалансе влияет на интеллектуальные способности.</div>
+                            <div class="fact-card"><strong>Факт 3</strong> Если кортизола недостаточно утром, состояние будет без бодрствования. Рекомендуется вставать в холодных условиях, на жестком месте, засыпать в тепле.</div>
+                            <div class="fact-card"><strong>Факт 4</strong> Кортизол снижается дыхательными практиками, смехом, достижениями.</div>
+                            <div class="fact-card"><strong>Факт 5</strong> Ледяная вода на мошонку от 30 секунд до одной минуты способствует увеличению эрекции и в некоторых случаях тестостерона.</div>
+                            <div class="fact-card"><strong>Факт 6</strong> Воздержание повышает тестостерон, НО у каждого мужчины свой цикл воздержания: кому-то достаточно от 7 до 15 дней, а для кого-то 30 дней это норма.</div>
+                            <div class="fact-card"><strong>Факт 7</strong> Тестостерон можно повысить без бадов.</div>
+                        </div>
+                        <div class="highlight" style="margin-top: 1.5rem; text-align: center;">"Понимание гормонов — ключ к управлению своей жизнью"</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'son') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Сон</h1>
+                    <div class="modal-subtitle">Треть жизни, определяющая оставшиеся две трети</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Интересные факты о сне</strong><br>Сон — это не просто "выключение" мозга, а сложный и активный процесс. Вот самые интересные факты о том, как мы спим.</div>
+                        <div class="facts-grid">
+                            <div class="fact-card"><strong>1. Мы видим сны всегда, но забываем их</strong> Каждую ночь нам снятся сны, даже если мы думаем, что их не было. За ночь человек переживает около 3–6 снов. Мы просыпаемся и помним сон только в том случае, если пробуждение произошло во время фазы быстрого сна. В среднем, через 5 минут после пробуждения мы забываем 50% сна, а через 10 минут — 90%.</div>
+                            <div class="fact-card"><strong>2. Мозг активнее ночью, чем днем</strong> Пока вы спите, ваш мозг не отдыхает, а работает сверхурочно. Он сортирует информацию, перекладывая её из кратковременной памяти в долговременную (именно поэтому говорят: «Утро вечера мудренее»). Во время некоторых фаз сна мозг даже более активен, чем во время бодрствования.</div>
+                            <div class="fact-card"><strong>3. Люди не единственные, кто видит сны</strong> Сны видят практически все млекопитающие. Ученые доказали, что кошки и собаки тоже переживают фазу быстрого сна. Если понаблюдать за спящей собакой, можно заметить, как у нее дергаются лапы или губы — скорее всего, в этот момент ей снится погоня.</div>
+                            <div class="fact-card"><strong>4. Паралич сна</strong> Во время фазы быстрого сна (когда мы видим сновидения) наш мозг отключает нейроны, управляющие движением мышц. Тело становится временно парализованным, чтобы мы не начали выполнять те действия, которые видим во сне. Это называется "мышечная атония". Иногда этот механизм дает сбой — возникает состояние "сонного паралича", когда человек уже проснулся, но еще не может пошевелиться.</div>
+                            <div class="fact-card"><strong>5. Вы растете во сне</strong> У детей и подростков гормон роста (соматотропин) вырабатывается в кровь главным образом во время глубокого сна. Если ребенок мало спит, это может повлиять на его физическое развитие. Да и у взрослых во сне происходит основное восстановление тканей.</div>
+                            <div class="fact-card"><strong>6. Температура тела падает</strong> Чтобы заснуть, нашему организму нужно остыть. Температура тела естественным образом снижается к вечеру, достигая минимума примерно через 4–5 часов после засыпания. Именно поэтому в прохладной спальне спится лучше, чем в жаркой.</div>
+                            <div class="fact-card"><strong>7. Можно спать с открытыми глазами</strong> Некоторые люди (и многие животные) могут спать с открытыми глазами. У людей это обычно связано с особенностями организма или заболеваниями. Например, дельфины спят вообще "половинкой" мозга: одно полушарие всегда бодрствует, чтобы животное могло всплыть на поверхность и вдохнуть воздух.</div>
+                            <div class="fact-card"><strong>8. Рекорды без сна</strong> Официальный мировой рекорд, занесенный в Книгу рекордов Гиннесса (позже его убрали, чтобы не поощрять опасные эксперименты), принадлежит Рэнди Гарднеру, который в 1964 году не спал 264 часа (11 суток). При этом у него наблюдались галлюцинации, паранойя и серьезные нарушения речи. К счастью, после долгого сна он восстановился.</div>
+                            <div class="fact-card"><strong>9. Слепые люди «видят» сны</strong> Люди, ослепшие после рождения, видят сны в виде образов, так как их мозг хранит визуальную информацию. А вот люди, слепые от рождения, видят сны, но они состоят не из картинок, а из запахов, звуков, ощущений и вкусов.</div>
+                            <div class="fact-card"><strong>10. Бессонница убивает быстрее голода</strong> Если человека лишить сна, он проживет меньше, чем если лишить его еды. Полное лишение сна у крыс приводило к смерти через 11–32 дня, в то время как от голода они умирали примерно через 2 месяца.</div>
+                        </div>
+                        <div class="info-section"><h3 class="info-title">Медленный сон (глубокий)</h3><p>Организм чинится. Растут мышцы, заживают клетки. Мозг сортирует информацию (что важно — запоминает, что нет — удаляет). В этой фазе вас трудно разбудить. Если разбудить — будете чувствовать себя разбитым.</p></div>
+                        <div class="info-section"><h3 class="info-title">Быстрый сон (БДГ — быстрые движения глаз)</h3><p>Мозг работает активнее, чем днем! Именно в этой фазе мы видим сны. Тело временно "парализовано", чтобы вы не начали бегать за теми, кто вам снится.</p></div>
+                        <div class="highlight"><strong>Как это выглядит ночью?</strong><br>Вы засыпаете -> проваливаетесь в глубокий сон -> через 90 минут выныриваете в быстрый сон (видите сон) -> и снова нырок в глубокий. И так по кругу.<br><br>Важно: Чем ближе к утру, тем короче становится глубокий сон и длиннее быстрый. Именно поэтому под утро нам снятся самые яркие и длинные сны.</div>
+                        <div class="facts-grid">
+                            <div class="fact-card"><strong>Правило 90 минут</strong> Чтобы выспаться, лучше просыпаться в конце цикла. Если проснуться во время глубокой фазы — будешь «разбитым», даже если проспал 8 часов.</div>
+                            <div class="fact-card"><strong>Циклы важнее часов</strong> Ложитесь так, чтобы через 15 минут после засыпания вас никто не дернул. Лучше спать 6 часов (4 полных цикла), чем 7 часов (проснуться посреди цикла).</div>
+                            <div class="fact-card"><strong>Снятся всем</strong> Если кажется, что снов нет, вы просто просыпаетесь не в той фазе.</div>
+                        </div>
+                        <div class="highlight" style="margin-top: 1.5rem; text-align: center;"><strong>Коротко:</strong> Цикл сна — это 90-минутный "круговорот" ремонта тела (глубокий сон) и перемотки воспоминаний (быстрый сон).</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'psihika') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Психика</h1>
+                    <div class="modal-subtitle">Программа, через которую мы видим мир</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Что такое психика?</strong><br>Если совсем просто: психика — это программа, через которую мы видим мир и реагируем на него. Это не мозг (железо) и не душа (духовное). Это то, как мозг переводит сигналы из внешнего мира в картинку внутри головы и команды для тела.</div>
+                        <div class="info-section"><h3 class="info-title">Три уровня психики (как айсберг)</h3><p><strong>1. Сознание («Вершина айсберга»)</strong><br>То, что вы прямо сейчас думаете. Логика, анализ, решения. Объем: крошечный. Вы не можете держать в голове больше 5–9 мыслей одновременно.</p><p><strong>2. Подсознание («Под водой»)</strong><br>Всё, что вы помните, умеете, чувствовали, но прямо сейчас не думаете об этом. Навыки (ходьба, дыхание, езда на велосипеде). Установки, заложенные в детстве. Объем: гигантский.</p><p><strong>3. Бессознательное («Глубины»)</strong><br>Самое древнее. Инстинкты: страх, голод, секс, агрессия. Вы не можете это контролировать напрямую, но оно управляет вами, когда вы спите, в панике или в стрессе.</p></div>
+                        <div class="highlight"><strong>Как это работает в жизни?</strong><br>Представьте, что вы идете по лесу и видите длинную палку.<br>Бессознательное (за доли секунды): «Опасно! Может быть змея!» — тело дергается, сердце бьется.<br>Сознание (через секунду): «Нет, это просто палка, успокойся».<br>Подсознание (если вы боитесь змей с детства): «Всё равно обойди подальше, мало ли».<br>Итог: Сознание принимает решение, подсознание хранит опыт, бессознательное следит за выживанием.</div>
+                        <div class="info-section"><h3 class="info-title">Три главных закона психики</h3><p><strong>1. Экономия энергии</strong><br>Мозг ленивый. 90% того, что вы делаете, — это автоматические программы (привычки). Чтобы не думать каждый раз, как чистить зубы.</p><p><strong>2. Защита</strong><br>Если реальность слишком жестока, психика включает защиту: Отрицание (этого не происходит). Вытеснение (я это не помню). Рационализация (на самом деле это к лучшему).</p><p><strong>3. Стремление к целостности (гомеостаз)</strong><br>Психика всегда хочет вернуться в равновесие. Если вы злитесь, она ищет, куда слить злость. Если боитесь — ищет безопасность. Если долго сдерживать эмоции — будет взрыв или болезнь.</p></div>
+                        <div class="highlight"><strong>Простыми словами</strong><br>Психика — это линза, через которую вы смотрите на мир.<br>Сознание — то, что вы видите в центре линзы (четко и ясно).<br>Подсознание — всё, что попадает в поле зрения по краям.<br>Бессознательное — ваши руки, которые сами держат эту линзу, пока вы смотрите.</div>
+                        <div class="highlight">Мозг - это нейронная гомофилия. Метафизика гормонов это сама суть гормонов. В природе не бывает просто так.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'refleksiya') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Рефлексия</h1>
+                    <div class="modal-subtitle">Взгляд на себя со стороны</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Что такое рефлексия простыми словами?</strong><br>Это способность мозга смотреть на самого себя.<br>Обычное мышление: «Я вижу яблоко. Я хочу его съесть. Я иду и беру его».<br>Рефлексия: «Почему я захотел именно это яблоко? Почему я пошел, а не попросил кого-то? А как я вообще принимаю решения? А кто этот "я", который решает?»<br>Коротко: Это разговор с самим собой о самом себе.</div>
+                        <div class="info-section"><h3 class="info-title">Рефлексия — это «зеркальный лабиринт»</h3><p>Представьте, что вы встали между двумя зеркалами. Ваше отражение отражается в другом, и вы видите бесконечный коридор из самих себя. Рефлексия работает так же: Я что-то сделал. Я думаю, почему я это сделал. Я думаю, почему я думаю, почему я это сделал. Я оцениваю, правильно ли я думаю о том, почему я думаю... Можно уйти в бесконечность. Психологи называют это «дурная бесконечность» — когда рефлексия становится бесполезной и превращается в самокопание.</p></div>
+                        <div class="info-section"><h3 class="info-title">У рефлексии есть две стороны</h3><p><strong>Интроспекция (плохая):</strong> «Что со мной не так?» — поиск недостатков, зацикленность на чувствах, ведет к депрессии и тревоге.<br><strong>Квинтэссенция (хорошая):</strong> «Что я могу сделать лучше?» — поиск решений, анализ причин и следствий, ведет к росту и развитию.<br>Главный секрет: Рефлексия работает только тогда, когда вы ищете ответы, а не когда вы ищете у себя очередную дыру.</p></div>
+                        <div class="info-section"><h3 class="info-title">У животных нет рефлексии (почти)</h3><p>Собака знает, что она хочет есть. Она помнит, что хозяин добрый. Она может грустить. Но собака не может думать: «Интересно, а почему я вообще грущу? И как я вообще устроена, что могу грустить?». Рефлексия — это то, что сделало людей людьми. Именно благодаря ей мы: создали науку (подумали о том, как мы думаем), создали мораль (оценили свои поступки со стороны), придумали Бога (задумались о том, откуда мы взялись).</p></div>
+                        <div class="info-section"><h3 class="info-title">У детей нет рефлексии до 3-х лет</h3><p>Ребенок до 3 лет живет только «здесь и сейчас». Он не может встать на позицию другого человека и подумать: «А что подумает мама, если я разобью чашку?». Он просто бьет, потому что хочет. Рефлексия начинает формироваться в 3–5 лет (когда появляется фраза «я сам»), но полноценно включается только в подростковом возрасте.</p></div>
+                        <div class="info-section"><h3 class="info-title">Самые страшные моменты жизни — это провалы рефлексии</h3><p>Деперсонализация: человек перестает чувствовать себя «живым». Он смотрит на свои руки и думает: «Это мои руки? А это вообще я?». Шизофрения: голоса в голове. Человек не понимает, где его мысли, а где — чужие. Рефлексия (способность отличать «я» от «не я») разрушается.</p></div>
+                        <div class="info-section"><h3 class="info-title">Рефлексия может заменить обезбол</h3><p>Самый странный факт: когда человек рефлексирует (анализирует свои чувства), у него снижается физическая боль. В экспериментах людям давали смотреть на свои негативные эмоции со стороны, как наблюдатель. При этом мозг отключал центры боли. То есть, если вам больно (физически или душевно), но вы начинаете спокойно разбирать: «А где именно больно? На что это похоже? Почему это здесь?» — вам реально становится легче.</p></div>
+                        <div class="info-section"><h3 class="info-title">Три вопроса для правильной рефлексии</h3><p>Чтобы не уйти в самокопание, психологи советуют вечером (или в трудной ситуации) спрашивать себя только эти три вещи:<br>1. Что я чувствовал сегодня? (Просто назвать эмоции: злость, радость, стыд — не оценивая).<br>2. Почему я это чувствовал? (Найти причину: событие, слова, воспоминание).<br>3. Что я с этим буду делать? (Только здесь появляется развитие).<br>Если застрять на втором вопросе («почему я такой плохой/тревожный/злой»), будет депрессия. Если честно ответить на третий — будет рост.</p></div>
+                        <div class="highlight">Суть одной фразой: Рефлексия — это взгляд на себя со стороны. Умение видеть не только то, что ты делаешь, но и то, как ты это делаешь. Это единственный инструмент, который позволяет не повторять одни и те же ошибки всю жизнь.<br><br>Долгий выбор между да и нет = рефлексия</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'proshloe') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Прошлое</h1>
+                    <div class="modal-subtitle">Почему оно не уходит</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Часть 1. Прошлое: почему оно не уходит?</strong><br>Обычный человек думает: «Прошлое — это то, что уже кончилось». Мозг думает иначе: «Прошлое — это опыт, который может пригодиться, чтобы выжить сейчас».</div>
+                        <div class="info-section"><h3 class="info-title">1. Мозг не видит разницы между «вчера» и «сейчас»</h3><p>Когда вы вспоминаете обиду десятилетней давности, мозг выделяет те же гормоны стресса (кортизол, адреналин), что и в момент самой обиды. Для тела воспоминание = реальность. Поэтому прошлое болит. Оно не в архиве — оно в теле и реакциях.</p></div>
+                        <div class="info-section"><h3 class="info-title">2. Незакрытые гештальты</h3><p>Мозг устроен так: он должен доделывать дела. Если событие произошло, но вы не отреагировали так, как хотели (не дали сдачи, не сказали, не сделали), мозг оставляет это в папке «важное, требует внимания». И вы будете возвращаться к этому мыслями. Годами. Пока не «закроете» — либо действием сейчас, либо переосмыслением.</p></div>
+                        <div class="info-section"><h3 class="info-title">3. Прошлое — это фильтр реальности</h3><p>Вы смотрите на мир через очки, которые вам выдали в детстве. Если в этих очках мир опасен, вы будете везде искать опасность. Если в очках «меня все бросают», вы будете находить подтверждения в любых отношениях. Прошлое не уходит, потому что оно стало линзой. А линзу снять нельзя — можно только поменять диоптрии.</p></div>
+                        <div class="info-section"><h3 class="info-title">4. Фантомные боли</h3><p>Бывает, что человека уже нет в вашей жизни, травма прошла, а боль есть. Как у ампутированных: ноги нет, а болит. Мозг продолжает посылать сигналы в пустоту.</p></div>
+                        <div class="highlight"><strong>Часть 2. Триггеры: что это и как работают</strong><br>Триггер (от англ. trigger — спусковой крючок) — это событие, которое выстреливает старую реакцию.</div>
+                        <div class="info-section"><h3 class="info-title">Как это выглядит в жизни</h3><p>Идет человек по улице, солнышко, всё хорошо. Вдруг слышит запах одеколона — и всё, настроение упало, внутри тревога, хочется плакать или бежать. Почему? Потому что 20 лет назад так пах обидчик. Мозг уловил знакомый сигнал, сверился с картотекой: «О! Это из той опасной ситуации! Включаем тревогу!» Сознание не успевает. Реакция включается раньше, чем вы поняли, что случилось.</p></div>
+                        <div class="info-section"><h3 class="info-title">Триггером может быть что угодно</h3><p>Запах (пирожков — бабушка, бензина — авария). Звук (хлопок двери, мелодия, тон голоса). Слово или интонация. Прикосновение. Определенное время года или дата. Цвет, свет, вкус.</p></div>
+                        <div class="info-section"><h3 class="info-title">Почему триггеры такие сильные?</h3><p>Потому что они идут не через кору головного мозга (логику), а через лимбическую систему (эмоции). Сигнал идет в обход разума. Поэтому бесполезно говорить себе в моменте: «Да это ерунда, успокойся». Вы уже горите. Сначала надо потушить пожар, а потом разбираться, кто спички бросил.</p></div>
+                        <div class="highlight"><strong>Часть 3. Как это связано: прошлое и триггеры</strong><br>Триггер — это мостик из настоящего в прошлое. Прошлое хранится в мозге как набор карточек. На каждой карточке: событие + эмоция + телесное ощущение + запах/звук/картинка. Когда сейчас происходит что-то похожее (даже отдаленно), мозг достает всю карточку целиком. Вы чувствуете не то, что сейчас, а то, что вы чувствовали тогда.</div>
+                        <div class="highlight"><strong>Три правила, как с этим жить</strong><br>1. Отделить «тогда» от «сейчас». В моменте триггера спросить себя: Что именно случилось? Это похоже на то, что было в детстве? Или это другая ситуация? Мне реально угрожает опасность или просто напоминает?<br>2. Тело помнит — телом и выводить. Если накрыло, разговаривать бесполезно. Надо: умыться холодной водой, потопать ногами (вернуться в тело), подышать, заземлиться: посмотреть на 5 предметов вокруг, назвать их вслух.<br>3. Триггеры не лечатся избеганием. Многие думают: «Не буду ходить туда, где могут быть триггеры». Не работает. Мир непредсказуем. Работает только одно: когда триггер сработал, но вы не разрушились. Мозг переписывает карточку: «Ага, запах тот же, но никто не умер. Значит, не всегда опасно».</div>
+                        <div class="highlight">Суть одной фразой: Прошлое — это карта, по которой вы ориентируетесь, но если карта старая, вы будете натыкаться на стены, которых уже нет. Триггеры — это моменты, когда карта подменяет реальность.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'pitanie') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Питание</h1>
+                    <div class="modal-subtitle">Топливо для тела и ума</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Часть 1. Питание: что важно понимать</strong></div>
+                        <div class="info-section"><h3 class="info-title">1. Еда — это не топливо, а информация</h3><p>Долгое время считали: калории зашли — энергия вышла. На самом деле еда — это сигналы для генов. Один и тот же продукт у одного человека включит воспаление, у другого — восстановление. Зависит от микробиома, генетики и текущего состояния.</p></div>
+                        <div class="info-section"><h3 class="info-title">2. Белки, жиры, углеводы — база, но не вся правда</h3><p><strong>Белки</strong> — строительный материал (мышцы, кожа, ферменты, иммунитет). Мясо, рыба, яйца, бобовые, тофу.<br><strong>Жиры</strong> — гормоны, оболочки нервов, усвоение витаминов. Оливковое масло, орехи, авокадо, жирная рыба.<br><strong>Углеводы</strong> — энергия для мозга и мышц. Крупы, овощи, фрукты (не сахар!).<br>Главное правило: соотношение важнее количества. Если есть одни углеводы — будут инсулиновые качели и усталость. Если одни белки — перегруз почек и аммиак.</p></div>
+                        <div class="info-section"><h3 class="info-title">3. Самый важный прием пищи — не завтрак, а…</h3><p>Первый прием пищи задает уровень сахара на весь день. Белок + жир утром = ровная энергия. Сладкое утром = скачок инсулина и голод через 2 часа.</p></div>
+                        <div class="info-section"><h3 class="info-title">4. Овощи — это метла</h3><p>Клетчатка нужна не для энергии, а для: еды бактериям в кишечнике (микробиом), выведения токсинов, чувства сытости без лишних калорий.</p></div>
+                        <div class="info-section"><h3 class="info-title">5. Вода решает всё</h3><p>Обезвоживание на 2% = падение энергии и фокуса на 20%. Правило: пить до еды, а не во время. Вода во время еды разбавляет желудочный сок и замедляет переваривание.</p></div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'genetika') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Генетика</h1>
+                    <div class="modal-subtitle">Код жизни</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Генетика человека — это наука о том, как наши признаки передаются от родителей к детям.</strong> Если объяснять коротко и образно, то вот главные факты:</div>
+                        <div class="info-section"><h3 class="info-title">1. Инструкция по сборке</h3><p>Вся информация о нас хранится в молекуле ДНК. Представь, что это длинный текст из 3 миллиардов «букв» (нуклеотидов). Этот текст разбит на 23 пары глав — хромосом. Одну пару ты получил от папы, другую — от мамы.</p></div>
+                        <div class="info-section"><h3 class="info-title">2. Гены — это «слова»</h3><p>Ген — это участок ДНК, который отвечает за конкретный признак (цвет глаз, группу крови или риск заболеть). Но важно: гены бывают разными вариантами — аллелями. Например, есть ген цвета глаз, его вариант «карие» и вариант «голубые».</p></div>
+                        <div class="info-section"><h3 class="info-title">3. Доминантное и рецессивное</h3><p>Если папа дал ген «карие», а мама — «голубые», то у ребенка, скорее всего, будут карие глаза. Потому что «карий» вариант — доминантный (сильный), а «голубой» — рецессивный (слабый). Рецессивный признак проявляется только если достался от обоих родителей.</p></div>
+                        <div class="info-section"><h3 class="info-title">4. Пол ребенка</h3><p>За пол отвечает 23-я пара хромосом: XX — будет девочка, XY — будет мальчик. Мальчики всегда получают хромосому Y от папы, а X — от мамы.</p></div>
+                        <div class="info-section"><h3 class="info-title">5. Мутации и разнообразие</h3><p>Иногда в «тексте» ДНК происходят опечатки — мутации. Они делают нас уникальными (разный цвет волос, форма носа). Иногда приводят к болезням (например, фенилкетонурия или муковисцидоз). Но без мутаций не было бы эволюции.</p></div>
+                        <div class="info-section"><h3 class="info-title">6. Геномика сегодня</h3><p>Сейчас ученые умеют секвенировать (читать) геном человека. Это позволяет: определять предрасположенность к болезням задолго до их появления, искать дальних родственников, создавать лекарства, которые подходят конкретному человеку (персонализированная медицина).</p></div>
+                        <div class="highlight">Простыми словами: Мы — это пазл из 23 кусочков от папы и 23 от мамы. Генетика объясняет, почему мы похожи на родителей, но при этом остаемся собой.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'rost') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Рост</h1>
+                    <div class="modal-subtitle">Физический и личностный рост</div>
+                    <div class="modal-content-text">
+                        <div class="info-section"><h3 class="info-title">1. Рост (физический)</h3><p>Когда мы говорим о росте человека как о физическом параметре, здесь главную роль играет тот самый генетический "пазл", который мы обсуждали.<br><strong>Главные факты:</strong><br>Генетика — это "потолок", а образ жизни — "трамплин". Ученые считают, что рост человека на 60–80% зависит от генов. Если твои родители высокие, твой "генетический лимит" тоже высок. Но реализуешь ты его или нет — зависит от питания, сна и гормонов в детстве.<br>Гормон роста. В детстве и подростковом возрасте главный дирижер — соматотропный гормон (гормон роста). Он вырабатывается ночью, во сне. Не зря говорят: "дети растут во сне".<br>Зоны роста. У нас есть длинные трубчатые кости (ноги, руки). На их концах есть "хрящевые прослойки" — зоны роста. Пока они открыты (до 18–25 лет в зависимости от пола и индивидуальных особенностей), человек растет. Как только они окостеневают — рост останавливается навсегда.<br>Интересный факт: Твой рост утром на 1–2 см выше, чем вечером. За день под давлением гравитации межпозвоночные диски сжимаются, а за ночь восстанавливаются.</p></div>
+                        <div class="info-section"><h3 class="info-title">2. Личностное развитие: выход из зоны комфорта и реализация потенциала</h3><p>Это твой "личностный рост". Если физический рост дан нам природой и ограничен во времени, то личностный рост не знает границ и длится всю жизнь.<br><strong>Что такое зона комфорта?</strong> Представь себе теплый, уютный домик. Там все знакомо, предсказуемо и безопасно. Это и есть зона комфорта. Проблема в том, что в этом домике нет развития. Стены не раздвигаются сами собой.<br><strong>Как это работает (Главные принципы):</strong><br>1. Зона комфорта ≠ счастье. Она дает спокойствие, но часто приводит к стагнации (застою). Самый мощный рост происходит на границе дискомфорта. Когда ты делаешь то, чего боишься (новый язык, публичное выступление, спортзал, смена работы), мозг вынужден создавать новые нейронные связи. Дискомфорт — это топливо для роста.<br>2. "Островки" дискомфорта. Не нужно прыгать с парашютом, если боишься высоты. Реализация потенциала — это не героический поступок раз в жизни, а умение регулярно выходить за пределы "домика" на шаг.<br>Формула: Рост = Вызов + Адаптация. Ты сталкиваешься с вызовом (стресс, новое дело), адаптируешься к нему, учишься, и то, что раньше пугало, становится частью твоей новой зоны комфорта. Потом ты расширяешь границы снова.<br>3. Потенциал — это не клад, который ждет. Частая ошибка — думать, что потенциал — это сундук с золотом, который нужно просто найти. На самом деле, потенциал — это то, что создается в процессе преодоления. Ты не узнаешь, способен ли ты писать книги, управлять людьми или бегать марафоны, пока не начнешь это делать, спотыкаясь и ошибаясь.</p></div>
+                        <div class="highlight"><strong>Связь: Генетика vs Личностный рост</strong><br>Здесь кроется самый важный вывод. Генетика определяет твои задатки (рост, цвет глаз, предрасположенность к типу темперамента, даже склонность к риску). Но она не определяет твою судьбу.<br>Физический рост ограничен биологией. Как ни старайся, если зоны роста закрылись, выше 2 метров при генах 160 см ты не станешь.<br>Личностный рост НЕ имеет "зон роста", которые закрываются в 25 лет.<br><strong>Метафора:</strong> Если физический рост — это строительство небоскреба, где высота заложена проектом (генами), то личностное развитие — это количество этажей внутри и то, как ты их обустраиваешь. Можно жить всю жизнь на первом этаже маленького домика, даже имея потенциал к высотному зданию. А можно взять даже скромную "постройку" и превратить ее внутри в огромный, многофункциональный комплекс за счет знаний, навыков и смелости выходить из зоны комфорта.</div>
+                        <div class="highlight">Коротко: Гены дают стартовый капитал. Но реализация потенциала — это твой личный выбор: готов ли ты терпеть временный дискомфорт ради того, чтобы стать версией себя, у которой "этажей" больше, чем было вчера.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'vitaminy') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Витамины и добавки</h1>
+                    <div class="modal-subtitle">Микронутриенты, управляющие жизнью</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Часть 2. Добавки (БАДы): что реально работает</strong><br>Маркетинг говорит: «Пей всё». Биохимия говорит: «Организм берет только то, чего ему не хватает».</div>
+                        <div class="info-section"><h3 class="info-title">1. Базовый набор для почти всех</h3><p><strong>Магний</strong> — расслабление мышц, сон, нервная система. Кому точно надо: все, кто в стрессе и плохо спит.<br><strong>Витамин D3</strong> — иммунитет, усвоение кальция, настроение. Кому точно надо: все, кто живет севернее Сочи.<br><strong>Омега-3 (рыбий жир)</strong> — противовоспаление, мозг, сосуды. Кому точно надо: кто редко ест жирную рыбу.<br><strong>Цинк</strong> — иммунитет, кожа, тестостерон. Кому точно надо: спортсмены, веганы, частые простуды.</p></div>
+                        <div class="info-section"><h3 class="info-title">2. Добавки для конкретных целей</h3><p><strong>Для энергии:</strong> Железо (если низкий гемоглобин, особенно у женщин). Коэнзим Q10 (если старше 40 или пьете статины). Витамины группы В (если усталость и туман в голове).<br><strong>Для мозга:</strong> Магний L-треонат (проникает в мозг, улучшает память). Фосфатидилсерин (стресс, кортизол). Ацетил-L-карнитин (энергия в митохондриях).<br><strong>Для сна:</strong> Магний (глицинат или цитрат). Глицин (тормозит нервную систему). Мелатонин (только при сбое режима, не постоянно). Теанин (расслабление без сонливости).<br><strong>Для кишечника:</strong> Пробиотики (разные штаммы — разные задачи). Клетчатка (псиллиум, инулин). Глютамин (восстановление слизистой).</p></div>
+                        <div class="info-section"><h3 class="info-title">3. Золотое правило добавок</h3><p>Не принимать всё сразу. Если накидать 10 банок, вы не узнаете, что работает, а что дает сыпь или головную боль. Правило: одна добавка — 2 недели, смотрим эффект, добавляем следующую.</p></div>
+                        <div class="info-section"><h3 class="info-title">4. Мифы про добавки</h3><p>«Натуральное безопаснее синтетического». Яд поганки тоже натуральный. Синтезированный витамин Е работает так же, как из масла.<br>«Чем больше, тем лучше». Жирорастворимые витамины (А, Д, Е, К) накапливаются и могут травить.<br>«Анализы не нужны, попью для профилактики». Можно пить магний годами при низком железе — и не понимать, почему всё еще усталость.</p></div>
+                        <div class="info-section"><h3 class="info-title">5. Когда добавки бесполезны</h3><p>Если нет дефицита. Если кишечник воспален и не всасывает. Если пить с кофе/чаем (танины блокируют железо и цинк). Если запивать газировкой (кислота разрушает некоторые формы).</p></div>
+                        <div class="highlight">Суть одной фразой: Еда — это стройматериал и инструкции для тела. Добавки — это заплатки на дыры, а не топливо. Сначала чиним дыры (анализы), потом докладываем стройматериал.<br><br>Больше о добавках в премиум</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'moral') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Мораль</h1>
+                    <div class="modal-subtitle">Внутренний компас</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Короткое резюме</strong><br>Мораль — это не список запретов, данных «свыше». Это навык сложного выбора.<br><br>Внутренний компас состоит из врожденной эмпатии (природа) и усвоенных ценностей (культура).<br><br>Этическая дилемма — это ситуация, где компас начинает бешено вращаться, потому что «хорошо» не существует, есть только «меньшее зло».<br><br>Нравственный выбор — это когда ты поступаешь в соответствии со своими принципами даже тогда, когда тебя никто не видит и наказания не последует.<br><br>Главный секрет: Настоящая мораль начинается там, где заканчивается зона комфорта. Легко быть добрым, когда всё хорошо и все вокруг добрые. Твой характер (и твой компас) проявляется именно в тот момент, когда ты стоишь у «рычага вагонетки» в реальной жизни, а вокруг хаос.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'filosofiya') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Философия</h1>
+                    <div class="modal-subtitle">Поиск смыслов</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Философия = умение задавать главные вопросы вместо того, чтобы брать готовые ответы.</strong><br><br><strong>Главные вопросы:</strong><br>Кто я?<br>Зачем я?<br>Что такое хорошо и плохо?<br>Что будет после?<br><br><strong>Смысл:</strong> Его не найти как вещь. Он возникает, когда ты сам выбираешь, ради чего жить, и действуешь согласно этому выбору.<br><br><strong>Мудрость:</strong> Это не когда знаешь все ответы. Это когда понимаешь, что действительно важно, а что — суета. И живешь в согласии с этим.<br><br><strong>Главная идея:</strong> Хорошая жизнь — это не та, где нет проблем, а та, где ты сам решаешь, что для тебя имеет значение.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else if (topic === 'molchanie') {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Молчание</h1>
+                    <div class="modal-subtitle">Тишина как источник силы</div>
+                    <div class="modal-content-text">
+                        <div class="highlight"><strong>Молчание важно.</strong> Когда мы говорим что-то другому человеку — неважно, насколько он близок, — наш мозг воспринимает это как уже сделанное.<br><br>Например, мы говорим: «Я хочу купить Ferrari». Мозг уже считает, что мы её купили. Или пример со спортом: человек говорит: «Хочу пожать 100 кг», — а в итоге мозг принимает это за реальность.<br><br>Раньше люди не имели права на пустые обещания. Они говорили только факты. Человек не мог сказать: «Я пойду резать мамонта». Он шёл, делал, а потом ставил окружение перед фактом: «Я добыл мясо».<br><br><strong>Молчи и делай.</strong> Как только начинаешь говорить раньше времени, ты разрушаешь не мечту, а в первую очередь себя.</div>
+                        ${premiumBlock}
+                    </div>
+                `;
+            } else {
+                content = `
+                    <h1 class="modal-title"><span>MORPHO</span> / Материал</h1>
+                    <div class="modal-subtitle">Скоро будет доступно</div>
+                    <div class="modal-content-text">
+                        <p>Материал по этому разделу находится в разработке.</p>
+                        ${premiumBlock}
+                    </div>
+                `;
+            }
+            
+            modalContent.innerHTML = content;
+            modal.classList.add('active');
+        }
+        
+        function closeContentModal() {
+            document.getElementById('contentModal').classList.remove('active');
+        }
+
+        window.addEventListener('click', (e) => {
+            const contentModal = document.getElementById('contentModal');
+            const premiumModal = document.getElementById('premiumModal');
+            if (e.target === contentModal) closeContentModal();
+            if (e.target === premiumModal) closePremiumModal();
+        });
+
+        // ===================================
+        // ЖИВЫЕ БУКВЫ
+        // ===================================
+        
+        const letters = document.querySelectorAll('.letter');
+        const logo = document.getElementById('logo');
+        let targets = [], currents = [];
+        
+        letters.forEach((_, i) => {
+            targets[i] = { x: 0, y: 0, rotate: 0, scale: 1 };
+            currents[i] = { x: 0, y: 0, rotate: 0, scale: 1 };
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            const logoRect = logo.getBoundingClientRect();
+            const logoCenterX = logoRect.left + logoRect.width / 2;
+            const logoCenterY = logoRect.top + logoRect.height / 2;
+            const distToLogo = Math.hypot(e.clientX - logoCenterX, e.clientY - logoCenterY);
+            
+            if (distToLogo < 500) {
+                const intensity = 1 - (distToLogo / 500);
+                letters.forEach((letter, i) => {
+                    const rect = letter.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    const dx = e.clientX - centerX;
+                    const dy = e.clientY - centerY;
+                    const dist = Math.hypot(dx, dy);
+                    
+                    if (dist < 200) {
+                        const force = (1 - dist / 200) * intensity * 2.5;
+                        targets[i].x = dx * force * 0.15;
+                        targets[i].y = dy * force * 0.15;
+                        targets[i].rotate = dx * 0.08 * force;
+                        targets[i].scale = 1 + force * 0.3;
+                        letter.style.textShadow = `0 0 ${25 * force}px #5d7b9c`;
+                    } else {
+                        targets[i].x = targets[i].y = targets[i].rotate = 0;
+                        targets[i].scale = 1;
+                        letter.style.textShadow = '';
+                    }
+                });
+            } else {
+                letters.forEach((_, i) => {
+                    targets[i].x = targets[i].y = targets[i].rotate = 0;
+                    targets[i].scale = 1;
+                    letters[i].style.textShadow = '';
+                });
+            }
+        });
+        
+        function animate() {
+            letters.forEach((letter, i) => {
+                currents[i].x += (targets[i].x - currents[i].x) * 0.1;
+                currents[i].y += (targets[i].y - currents[i].y) * 0.1;
+                currents[i].rotate += (targets[i].rotate - currents[i].rotate) * 0.1;
+                currents[i].scale += (targets[i].scale - currents[i].scale) * 0.1;
+                letter.style.transform = `translate(${currents[i].x}px, ${currents[i].y}px) rotate(${currents[i].rotate}deg) scale(${currents[i].scale})`;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ===================================
+        // ФОНОВЫЕ ЧАСТИЦЫ ПО ВСЕМУ ЭКРАНУ
+        // ===================================
+        
+        function createParticle() {
+            const particlesContainer = document.getElementById('particles');
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 8 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            
+            const duration = Math.random() * 20 + 12;
+            
+            const moveX = (Math.random() - 0.5) * 100;
+            const moveY = (Math.random() - 0.5) * 150 - 50;
+            
+            particle.style.animation = `floatParticle ${duration}s linear infinite`;
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            
+            const randomKeyframes = `
+                @keyframes floatParticle_${Date.now()}_${Math.random()} {
+                    0% { transform: translateY(0) translateX(0); opacity: 0.4; }
+                    25% { transform: translateY(${moveY * 0.3}px) translateX(${moveX * 0.3}px); opacity: 0.35; }
+                    50% { transform: translateY(${moveY * 0.6}px) translateX(${moveX * 0.6}px); opacity: 0.25; }
+                    75% { transform: translateY(${moveY * 0.8}px) translateX(${moveX * 0.8}px); opacity: 0.15; }
+                    100% { transform: translateY(${moveY}px) translateX(${moveX}px); opacity: 0; }
+                }
+            `;
+            
+            const styleId = 'dynamicStyle_' + Math.random();
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = randomKeyframes;
+            document.head.appendChild(styleSheet);
+            
+            particle.style.animation = `floatParticle_${Date.now()}_${Math.random()} ${duration}s linear infinite`;
+            
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle && particle.remove) {
+                    particle.remove();
+                }
+                styleSheet.remove();
+            }, duration * 1000);
+        }
+        
+        function createManyParticles() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createParticle(), i * 150);
+            }
+        }
+        
+        setInterval(createParticle, 800);
+        createManyParticles();
+    </script>
+
+</body>
+</html>
